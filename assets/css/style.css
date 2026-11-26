@@ -798,6 +798,8 @@ dialog.lb img { max-height: 80vh; width: auto; height: auto; margin-inline: auto
 .hours th, .hours td { padding: 0.55rem 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 500; }
 .hours td { text-align: right; }
 .hours .zarva { color: var(--ink-3); }
+.hours-note { margin-top: 0.75rem; font-size: var(--t-sm); color: var(--ink-2); max-width: 40ch; }
+.hours-note .tel { font-weight: 700; white-space: nowrap; }
 .hours tr[data-today] th, .hours tr[data-today] td { font-weight: 800; }
 .hours tr[data-today] th::after { content: ' · ma'; font-weight: 600; color: var(--red-ink); }
 
@@ -829,6 +831,8 @@ dialog.lb img { max-height: 80vh; width: auto; height: auto; margin-inline: auto
 .f-list li { line-height: 1.5; }
 .ftr .hours th, .ftr .hours td { border-color: var(--line-dark); padding: 0.4rem 0; font-size: var(--t-sm); }
 .ftr .hours .zarva { color: var(--on-dark-2); }
+.ftr .hours-note { color: var(--on-dark-2); }
+.ftr .hours-note .tel { color: #fff; }
 .ftr .hours tr[data-today] th, .ftr .hours tr[data-today] td { color: #fff; }
 .ftr .hours tr[data-today] th::after { color: #ff8a8e; }
 .legal {
