@@ -303,79 +303,13 @@
   }
 
   /* --------------------------------------------------- ajánlatkérés ----
-     Végpont nélkül kitöltött e-mailt nyit (mailto) — bármilyen tárhelyen
-     működik. Ha a form `data-endpoint`-ot kap, oda küld POST-tal, fájllal. */
-  var form = document.querySelector('form[data-quote]');
-  if (form) {
-    var endpoint = form.getAttribute('data-endpoint');
-    var msg = form.querySelector('[data-msg]');
-    var say = function (t, ok) {
-      msg.textContent = t;
-      msg.setAttribute('data-ok', ok ? '1' : '0');
-      msg.hidden = false;
-      msg.focus();
-    };
-    // termékoldalról érkezve (?termek=…) a termék neve előre bekerül a listába
-    // projektválasztóból (?munka=…) a munka fajtája kerül előre
-    var qs = new URL(window.location.href).searchParams;
-    var termek = qs.get('termek'), munka = qs.get('munka');
-    var lista = form.querySelector('#q-lista');
-    if (lista && !lista.value) {
-      if (termek) lista.value = 'Termék: ' + termek.slice(0, 120) + '\n';
-      else if (munka) lista.value = 'Munka: ' + munka.slice(0, 80) + '\n';
-    }
-    var fileIn = form.querySelector('input[type=file]');
-    var maxMB = +form.getAttribute('data-maxmb') || 10;
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var bad = Array.prototype.filter.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
-      if (bad.length) {
-        var names = bad.map(function (el) { return el.getAttribute('data-nev') || el.name; });
-        say('Kérjük, töltse ki: ' + names.join(', ') + '.', false);
-        bad[0].focus();
-        return;
-      }
-      var f = new FormData(form);
-      if (f.get('weboldal')) return; // csapda-mező: robot
-
-      if (fileIn && fileIn.files[0] && fileIn.files[0].size > maxMB * 1048576) {
-        say('A csatolt fájl nagyobb ' + maxMB + ' MB-nál. Kérjük, kisebbet válasszon.', false);
-        return;
-      }
-
-      if (!endpoint) {
-        var lines = [
-          'Név: ' + f.get('nev'),
-          'Telefon: ' + f.get('telefon'),
-          'E-mail: ' + (f.get('email') || '—'),
-          'Település: ' + (f.get('telepules') || '—'),
-          'Kiszállítást kér: ' + (f.get('szallitas') ? 'igen' : 'nem'),
-          '',
-          'Anyaglista / kérdés:',
-          f.get('lista'),
-        ];
-        var href = 'mailto:' + form.getAttribute('data-to') +
-          '?subject=' + encodeURIComponent('Ajánlatkérés — ' + f.get('nev')) +
-          '&body=' + encodeURIComponent(lines.join(String.fromCharCode(13, 10)));
-        window.location.href = href;
-        say('Megnyílt a levelezője a kitöltött üzenettel — ott küldje el. Tervrajzot, fotót ott tud csatolni. Ha nem nyílt meg semmi, írjon a ' + form.getAttribute('data-to') + ' címre.', true);
-        return;
-      }
-
-      var btn = form.querySelector('button[type=submit]');
-      btn.disabled = true;
-      btn.setAttribute('aria-busy', 'true');
-      fetch(endpoint, { method: 'POST', body: f, headers: { Accept: 'application/json' } })
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          form.reset();
-          say('Köszönjük, megkaptuk. Hamarosan jelentkezünk a megadott telefonszámon.', true);
-        })
-        .catch(function () {
-          say('A küldés nem sikerült. Kérjük, hívjon minket, vagy írjon a ' + form.getAttribute('data-to') + ' címre.', false);
-        })
-        .then(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); });
+     Űrlap nincs (2026-11-26): termékoldalról (?termek=…) vagy a
+     projektválasztóból (?munka=…) érkezve a név a levél tárgyába kerül. */
+  var qs = new URL(window.location.href).searchParams;
+  var targy = qs.get('termek') || qs.get('munka');
+  if (targy) {
+    document.querySelectorAll('a[data-mailto]').forEach(function (a) {
+      a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent('Ajánlatkérés – ' + targy.slice(0, 120));
     });
   }
 
