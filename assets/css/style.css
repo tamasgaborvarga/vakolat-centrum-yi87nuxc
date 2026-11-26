@@ -854,15 +854,23 @@ dialog.lb img { max-height: 80vh; width: auto; height: auto; margin-inline: auto
 /* Ajánlatkérés (2026-11-26): két azonos szerkezetű panel + egy ténysor */
 .qpanels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.5rem); }
 @media (max-width: 800px) { .qpanels { grid-template-columns: 1fr; } }
-.qpanel { display: flex; flex-direction: column; gap: 0.875rem; padding: clamp(1.5rem, 3.5vw, 2.5rem); background: var(--alt); border-radius: var(--r-lg); }
-.qpanel p { margin: 0; max-width: 36rem; }
-.qpanel-h { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-.qpanel-h svg { width: 1.125rem; height: 1.125rem; }
-.qpanel-v { font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.qpanel { display: flex; flex-direction: column; padding: clamp(1.5rem, 3.5vw, 2.5rem); background: var(--alt); border-radius: var(--r-lg); }
+.qpanel p { margin: 0; }
+.qpanel-top { display: flex; align-items: center; gap: 0.75rem; }
+.qpanel-ic { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; color: var(--ink); flex: none; }
+.qpanel-ic svg { width: 1.125rem; height: 1.125rem; }
+.qpanel-h { margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.qpanel-v { margin-top: 1.25rem !important; font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .qpanel-v a { text-decoration: none; overflow-wrap: anywhere; }
 .qpanel-v a:hover { text-decoration: underline; }
-.qpanel .tel { white-space: nowrap; }
-.qpanel-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: auto; padding-top: 0.75rem; }
+.qpanel-d { margin-top: 0.5rem !important; color: var(--ink-2); max-width: 34rem; min-height: 3.1em; }
+.qpanel-dl { margin: 1.5rem 0 0; border-top: 1px solid var(--alt-2); }
+.qpanel-dl > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: 0.75rem 0; border-bottom: 1px solid var(--alt-2); }
+.qpanel-dl dt { font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.qpanel-dl dd { margin: 0; font-size: var(--t-md); }
+.qpanel .tel { font-weight: 700; white-space: nowrap; }
+.qpanel-btn { margin-top: 1.75rem; width: 100%; }
+@media (max-width: 420px) { .qpanel-dl > div { grid-template-columns: 1fr; gap: 0.25rem; } }
 .qfacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); margin: clamp(2rem, 4vw, 3rem) 0 0; padding-top: clamp(1.5rem, 3vw, 2rem); border-top: 1px solid var(--line); }
 @media (max-width: 800px) { .qfacts { grid-template-columns: 1fr; } }
 .qfacts dt { display: flex; align-items: center; gap: 0.5rem; font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.5rem; }
