@@ -168,12 +168,6 @@ a:hover { color: var(--red-ink); }
 
 .src { font-size: var(--t-sm); color: var(--ink-3); margin-top: 0.75rem; }
 
-.tbd {
-  display: inline-block; font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--red-ink);
-  border: 1px dashed var(--red); padding: 0.25rem 0.5rem;
-}
-
 /* ---------------------------------------------------------------- gombok -- */
 
 .btn {
