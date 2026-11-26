@@ -857,16 +857,23 @@ dialog.lb img { max-height: 80vh; width: auto; height: auto; margin-inline: auto
 .quote-band-h { font-size: var(--t-md); font-weight: 700; letter-spacing: 0; line-height: 1.3; color: var(--ink-2); margin: 0 0 0.5rem; }
 .quote-band-t { font-weight: 720; letter-spacing: -0.025em; font-size: clamp(1.375rem, 2.6vw, 1.875rem); line-height: 1.15; margin: 0 0 0.5rem; }
 
-.qpage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-@media (max-width: 900px) { .qpage { grid-template-columns: 1fr; } }
-.quote-side .sub-h + .muted { margin-top: -0.5rem; }
-.quote-side .sub-h:not(:first-child) { margin-top: 2.5rem; }
-.quote-side .clist { margin-top: 1rem; }
-
-.qmail .sub-h { margin-top: 0; }
-.qmail p { max-width: 38rem; }
-.qmail-addr { font-size: var(--t-lg); font-weight: 700; overflow-wrap: anywhere; }
-.qmail .btn-row { margin-top: 1.5rem; }
+/* Ajánlatkérés (2026-11-26): két azonos szerkezetű panel + egy ténysor */
+.qpanels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.5rem); }
+@media (max-width: 800px) { .qpanels { grid-template-columns: 1fr; } }
+.qpanel { display: flex; flex-direction: column; gap: 0.875rem; padding: clamp(1.5rem, 3.5vw, 2.5rem); background: var(--alt); border-radius: var(--r-lg); }
+.qpanel p { margin: 0; max-width: 36rem; }
+.qpanel-h { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.qpanel-h svg { width: 1.125rem; height: 1.125rem; }
+.qpanel-v { font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.qpanel-v a { text-decoration: none; overflow-wrap: anywhere; }
+.qpanel-v a:hover { text-decoration: underline; }
+.qpanel .tel { white-space: nowrap; }
+.qpanel-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: auto; padding-top: 0.75rem; }
+.qfacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); margin: clamp(2rem, 4vw, 3rem) 0 0; padding-top: clamp(1.5rem, 3vw, 2rem); border-top: 1px solid var(--line); }
+@media (max-width: 800px) { .qfacts { grid-template-columns: 1fr; } }
+.qfacts dt { display: flex; align-items: center; gap: 0.5rem; font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.5rem; }
+.qfacts dt svg { width: 1rem; height: 1rem; }
+.qfacts dd { margin: 0; line-height: 1.6; }
 
 /* ------------------------------------------------------------------- 404 -- */
 
