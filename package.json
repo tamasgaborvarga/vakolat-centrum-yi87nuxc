@@ -1,0 +1,17 @@
+{
+  "name": "vakolat-centrum",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Paletta Vakolatcentrum (M&M Tiszafüred Kft.) statikus weboldala",
+  "scripts": {
+    "build": "node tools/build-site.mjs",
+    "audit": "node tools/audit.mjs",
+    "css": "node tools/css-usage.mjs",
+    "check": "node tools/build-site.mjs && node tools/audit.mjs && node tools/css-usage.mjs",
+    "serve": "py -3 -m http.server 8791 --directory dist",
+    "runtime": "node tools/runtime-check.mjs",
+    "contrast": "py -3 tools/check-contrast.py",
+    "cloudflare": "node tools/pack-cloudflare.mjs"
+  }
+}

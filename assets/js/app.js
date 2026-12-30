@@ -80,6 +80,19 @@
     }
     return null;
   }
+  /* Munkaszüneti nap: a bolt ünnepi nyitvatartását nem ismerjük, ezért ilyenkor nem
+     írunk „Most nyitva”-t. Ha a bolt zárást ad meg (data-closures), az az erősebb. */
+  function isHoliday(ymd) {
+    if (['01-01', '03-15', '05-01', '08-20', '10-23', '11-01', '12-24', '12-25', '12-26']
+      .indexOf(ymd.slice(5)) > -1) return true;
+    var y = +ymd.slice(0, 4), a = y % 19, b = Math.floor(y / 100), c = y % 100;
+    var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var n = h + l - 7 * m + 114, mo = Math.floor(n / 31), da = n % 31 + 1;
+    var easter = y + '-' + (mo < 10 ? '0' : '') + mo + '-' + (da < 10 ? '0' : '') + da;
+    return ymd === addDays(easter, -2) || ymd === addDays(easter, 1) || ymd === addDays(easter, 50);
+  }
   var HO = ['január', 'február', 'március', 'április', 'május', 'június', 'július',
     'augusztus', 'szeptember', 'október', 'november', 'december'];
   function huDay(ymd) {
@@ -125,7 +138,9 @@
     var open = false;
     var text;
 
-    if (today && today.nyit && today.zar) {
+    if (today && today.nyit && isHoliday(now.ymd)) {
+      text = 'Ma ünnepnap · hívjon indulás előtt';
+    } else if (today && today.nyit && today.zar) {
       var o = toMin(today.nyit), c = toMin(today.zar);
       if (now.mins >= o && now.mins < c) {
         open = true;
@@ -141,7 +156,7 @@
       for (var i = 1; i <= 40; i++) {
         var d = hours[(now.day + i) % 7];
         var dYmD = addDays(now.ymd, i);
-        if (d && d.nyit && !closedOn(closures, dYmD)) { next = { d: d, offset: i, ymd: dYmD }; break; }
+        if (d && d.nyit && !closedOn(closures, dYmD) && !isHoliday(dYmD)) { next = { d: d, offset: i, ymd: dYmD }; break; }
       }
       text = !next
         ? 'Most zárva'

@@ -1,0 +1,23 @@
+{
+  "rendkivuli": [
+    {
+      "tol": "2026-07-04",
+      "ig": "2026-07-04",
+      "szoveg": "Szombaton telephelyünk zárva tart.",
+      "forras": "Facebook, 2026-06-29"
+    },
+    {
+      "tol": "2026-08-17",
+      "ig": "2026-08-23",
+      "szoveg": "Telephelyünk zárva tart. Nyitás: augusztus 24., 7:30.",
+      "forras": "Facebook, 2026-08-11"
+    },
+    {
+      "tol": "2026-10-23",
+      "ig": "2026-10-24",
+      "szoveg": "Pénteken és szombaton zárva tartunk. Hétfőtől a megszokott nyitvatartással várjuk Önöket.",
+      "forras": "Facebook, 2026-10-17"
+    }
+  ],
+  "megjegyzes": "Ünnepek előtt és rendkívüli zárva tartás miatt a nyitvatartás eltérhet. Indulás előtt érdemes telefonon érdeklődni."
+}

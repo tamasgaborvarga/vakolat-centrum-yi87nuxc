@@ -1,0 +1,63 @@
+[
+  {
+    "id": "2026-10-29-1",
+    "datum": "2026-10-29",
+    "cim": "Bővülő kínálat: Cat® gépek és kiegészítők",
+    "szoveg": "Az Alföld Tüzép csoport tagjánál, az M&M Tiszafüred Kft.-nél elindult a portfólió bővítése: a Cat® gépek és kiegészítők kínálata már a telephelyen látható.",
+    "kiegeszites": "Árral, valamint készlettel kapcsolatos információkért keressen fel minket személyesen, e-mailben vagy telefonon.",
+    "kep": null,
+    "kategoria": "szerszamok",
+    "tipus": "Hír"
+  },
+  {
+    "id": "2026-09-11-2",
+    "datum": "2026-09-11",
+    "cim": "Szlovák építő fenyő-fűrészáru érkezett",
+    "szoveg": "A tegnapi napon kiváló minőségű szlovák építő fenyő-fűrészáru érkezett telepünkre! I. osztályú szalag és körfűrésszel vágott, soronkénti hézagléccel.",
+    "kiegeszites": "Árral, valamint készlettel kapcsolatos információkért keressen fel minket személyesen, e-mailben vagy telefonon.",
+    "kep": null,
+    "kategoria": "furesaru-epito-faanyag",
+    "tipus": "Érkezés"
+  },
+  {
+    "id": "2026-07-15-3",
+    "datum": "2026-07-15",
+    "cim": "Leier Modern Beige-Barna kerítéskő",
+    "szoveg": "Leier Modern Beige-Barna kerítéskő – Készletről elérhető telephelyünkön! A beige-barna árnyalat és a modern felület önmagában is elegáns, nem szükséges utólag vakolni vagy festeni.",
+    "kiegeszites": "Kollégáink segítenek a szükséges mennyiség kiszámításában és a megfelelő kiegészítők kiválasztásában.",
+    "kep": {
+      "f": "leier-kerites",
+      "w": 440,
+      "h": 330,
+      "alt": "Leier Modern Beige-Barna kerítéskő, oszlop és falszakasz fedlappal"
+    },
+    "kategoria": "falazoanyagok",
+    "tipus": "Készletről"
+  },
+  {
+    "id": "2026-06-30-4",
+    "datum": "2026-06-30",
+    "cim": "Térkő a telepen",
+    "szoveg": "Térkő raklapon, a telephelyen.",
+    "kiegeszites": null,
+    "kep": {
+      "f": "terko-raklap",
+      "w": 720,
+      "h": 540,
+      "alt": "Szürke-bézs árnyalatú térkő fóliázott raklapon, VIASTEIN csomagolással"
+    },
+    "kategoria": "terburkolok-termeszetes-kovek",
+    "leiro": true,
+    "tipus": "A telepről"
+  },
+  {
+    "id": "2026-06-25-5",
+    "datum": "2026-06-25",
+    "cim": "Vállalkozásfejlesztés GINOP Plusz támogatással",
+    "szoveg": "Az Európai Unió és a Magyar Állam által nyújtott támogatással valósul meg fejlesztés az M&M Tiszafüred Kft-nél. A Gazdaságfejlesztési és Innovációs Operatív Program Plusz keretében 29,99 millió Ft vissza nem térítendő támogatást nyert a cég üzleti és működési feltételeinek javítása céljából.",
+    "kiegeszites": null,
+    "kep": null,
+    "link": "/palyazatok/",
+    "tipus": "Hír"
+  }
+]
