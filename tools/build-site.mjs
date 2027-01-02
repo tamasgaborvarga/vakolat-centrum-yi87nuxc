@@ -984,7 +984,7 @@ function galleryPage() {
 
 <section class="sec sec-top0" data-gallery>
  <div class="wrap">
-  <h2 class="sub-h">A telep ma <span class="muted">— 2026</span></h2>
+  <h2 class="sub-h">A telep ma</h2>
   <div class="gal gal-lead">${friss.map(tile).join('')}</div>
   <h2 class="sub-h">Üzlet és raktár</h2>
   <div class="gal">${regi.map(tile).join('')}</div>
